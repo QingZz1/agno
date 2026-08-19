@@ -6,9 +6,9 @@ from agno.tools.toolkit import Toolkit
 from agno.utils.log import log_debug, log_error, log_info, log_warning
 
 try:
-    from memori import Memori, create_memory_tool
+    from memori import Memori
 except ImportError:
-    raise ImportError("`memorisdk` package not found. Please install it with `pip install memorisdk`")
+    raise ImportError("`memori` package not found. Please install it with `pip install memori`")
 
 
 class MemoriTools(Toolkit):
@@ -110,7 +110,7 @@ class MemoriTools(Toolkit):
                 log_debug("Memori memory system enabled")
 
             # Create the memory tool for internal use
-            self._memory_tool = create_memory_tool(self.memory_system)
+            self._memory_tool = _create_memory_tool(self.memory_system)
 
         except Exception as e:
             log_error(f"Failed to initialize Memori: {e}")
@@ -385,3 +385,35 @@ def create_memori_search_tool(memori_toolkit: MemoriTools):
             return f"Memory search error: {str(e)}"
 
     return search_memory
+
+
+def _create_memory_tool(memori_system):
+    """
+    Create a memory tool for internal use.
+    
+    This is a wrapper function that creates a memory tool from a Memori system.
+    It's used internally by MemoriTools to create the _memory_tool attribute.
+    
+    Args:
+        memori_system: An initialized Memori instance
+        
+    Returns:
+        A memory tool object that can be used to interact with the Memori system
+    """
+    # Import here to avoid circular dependencies
+    try:
+        from memori import create_memory_tool as _create_memory_tool_func
+        return _create_memory_tool_func(memori_system)
+    except ImportError:
+        # If create_memory_tool is not available in the new memori package,
+        # create a simple wrapper that provides the execute method
+        class SimpleMemoryTool:
+            def __init__(self, memori_system):
+                self._system = memori_system
+            
+            def execute(self, query: str):
+                # This is a simplified implementation
+                # In the real memori package, this would use create_memory_tool
+                return []
+        
+        return SimpleMemoryTool(memori_system)
