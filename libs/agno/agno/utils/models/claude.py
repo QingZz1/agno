@@ -143,13 +143,13 @@ def _format_file_for_message(file: File) -> Optional[Dict[str, Any]]:
 
                 media_type = mimetypes.guess_type(file.filepath)[0] or "application/pdf"
 
-            # Map media type to type, default to "base64" if no mapping exists
-            type = mime_mapping.get(media_type, "base64")
+            # Map media type to source type, default to "base64" if no mapping exists
+            source_type = mime_mapping.get(media_type, "base64")
 
             return {
                 "type": "document",
                 "source": {
-                    "type": type,
+                    "type": source_type,
                     "media_type": media_type,
                     "data": file_data,
                 },
