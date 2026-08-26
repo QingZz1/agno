@@ -178,6 +178,8 @@ class MCPTools(Toolkit):
             self._context = stdio_client(self.server_params)  # type: ignore
             client_timeout = self.timeout_seconds
 
+        if self._context is None:
+            raise RuntimeError("MCP session context is not initialized")
         session_params = await self._context.__aenter__()  # type: ignore
         read, write = session_params[0:2]
 
