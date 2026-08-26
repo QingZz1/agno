@@ -99,7 +99,6 @@ class CliAuthRequestHandler(BaseHTTPRequestHandler):
         </html>
         """
         self._set_html_response(html, status_code=200)
-        self.server.running = False
 
     def _set_response(self):
         self.send_response(204)
@@ -164,7 +163,6 @@ class CliAuthRequestHandler(BaseHTTPRequestHandler):
         agno_cli_settings.tmp_token_path.touch(exist_ok=True)
         agno_cli_settings.tmp_token_path.write_text(decoded_post_data)
         # TODO: Add checks before shutting down the server
-        self.server.running = False  # type: ignore
         self._set_response()
 
     def log_message(self, format, *args):
