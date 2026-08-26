@@ -73,8 +73,10 @@ class CSVUrlKnowledgeBase(AgentKnowledge):
     ) -> None:
         """Load documents from a single CSV URL with specific metadata into the vector DB."""
 
+        _url = Path(url) if isinstance(url, str) else url
+
         # Validate URL and prepare collection in one step
-        if not self.prepare_load(url, self.formats, metadata, recreate, is_url=True):
+        if not self.prepare_load(_url, self.formats, metadata, recreate, is_url=True):
             return
 
         # Read documents
@@ -103,8 +105,10 @@ class CSVUrlKnowledgeBase(AgentKnowledge):
     ) -> None:
         """Load documents from a single CSV URL with specific metadata into the vector DB."""
 
+        _url = Path(url) if isinstance(url, str) else url
+
         # Validate URL and prepare collection in one step
-        if not await self.aprepare_load(url, self.formats, metadata, recreate, is_url=True):
+        if not await self.aprepare_load(_url, self.formats, metadata, recreate, is_url=True):
             return
 
         # Read documents
