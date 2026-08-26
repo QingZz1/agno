@@ -83,7 +83,7 @@ class SequentialWorkFlow(Workflow):
             if isinstance(self.agents[-1].run_response, RunResponse):
                 final_response = deepcopy(self.agents[-1].run_response)
             final_response.messages = messages
-            return final_response
+            return final_response.get_content_as_string()
 
         except Exception as e:
             # Log the error and include the chain of responses for debugging
