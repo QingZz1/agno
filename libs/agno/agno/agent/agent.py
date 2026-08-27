@@ -1320,7 +1320,7 @@ class Agent:
                     )
                     return resp
                 else:
-                    resp = self._run(
+                    resp: RunResponse = self._run(
                         run_response=run_response,
                         run_messages=run_messages,
                         message=message,
