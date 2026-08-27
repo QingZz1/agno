@@ -27,7 +27,7 @@ class AgentKnowledge(BaseModel):
 
     model_config = ConfigDict(arbitrary_types_allowed=True)
 
-    valid_metadata_filters: Set[str] = None  # type: ignore
+    valid_metadata_filters: Optional[Set[str]] = None
 
     @model_validator(mode="after")
     def update_reader(self) -> "AgentKnowledge":
