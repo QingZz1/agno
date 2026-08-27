@@ -8,7 +8,8 @@ from agno.utils.log import log_debug, log_error, log_info, log_warning
 try:
     from memori import Memori, create_memory_tool
 except ImportError:
-    raise ImportError("`memorisdk` package not found. Please install it with `pip install memorisdk`")
+    Memori = None
+    create_memory_tool = None
 
 
 class MemoriTools(Toolkit):
@@ -92,6 +93,12 @@ class MemoriTools(Toolkit):
         self.verbose = verbose
         self.config = config or {}
 
+        if Memori is None or create_memory_tool is None:
+            log_warning("memorisdk not available. MemoriTools will be initialized without memory capabilities.")
+            self.memory_system = None
+            self._memory_tool = None
+            return
+
         try:
             # Initialize Memori memory system
             log_debug(f"Initializing Memori with database: {self.database_connect}")
@@ -142,6 +149,16 @@ class MemoriTools(Toolkit):
         try:
             if not query.strip():
                 return json.dumps({"error": "Please provide a search query"})
+
+            # If memory system is not available, return empty results
+            if self.memory_system is None or self._memory_tool is None:
+                return json.dumps({
+                    "success": True,
+                    "query": query,
+                    "results": [],
+                    "count": 0,
+                    "message": "MemoriTools not initialized - memorisdk not available"
+                })
 
             log_debug(f"Searching memory for: {query}")
 
@@ -198,6 +215,13 @@ class MemoriTools(Toolkit):
             if not content.strip():
                 return json.dumps({"success": False, "error": "Content cannot be empty"})
 
+            # If memory system is not available, return error
+            if self.memory_system is None:
+                return json.dumps({
+                    "success": False,
+                    "error": "MemoriTools not initialized - memorisdk not available"
+                })
+
             log_debug(f"Adding conversation: {content}")
 
             # Extract the actual AI response from the agent's conversation history
@@ -247,6 +271,19 @@ class MemoriTools(Toolkit):
         """
         try:
             log_debug("Retrieving memory statistics")
+
+            # If memory system is not available, return empty stats
+            if self.memory_system is None:
+                return json.dumps({
+                    "success": True,
+                    "namespace": self.namespace,
+                    "database_connect": self.database_connect,
+                    "conscious_ingest": self.conscious_ingest,
+                    "auto_ingest": self.auto_ingest,
+                    "verbose": self.verbose,
+                    "memory_system_enabled": False,
+                    "message": "MemoriTools not initialized - memorisdk not available"
+                })
 
             # Base stats about the system configuration
             stats = {
@@ -377,6 +414,10 @@ def create_memori_search_tool(memori_toolkit: MemoriTools):
         try:
             if not query.strip():
                 return "Please provide a search query"
+
+            # Check if memory tool is available
+            if memori_toolkit._memory_tool is None or memori_toolkit.memory_system is None:
+                return "MemoriTools not initialized - memorisdk not available"
 
             result = memori_toolkit._memory_tool.execute(query=query.strip())
             return str(result) if result else "No relevant memories found"
