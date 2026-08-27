@@ -164,7 +164,7 @@ class CliAuthRequestHandler(BaseHTTPRequestHandler):
         agno_cli_settings.tmp_token_path.touch(exist_ok=True)
         agno_cli_settings.tmp_token_path.write_text(decoded_post_data)
         # TODO: Add checks before shutting down the server
-        self.server.running = False  # type: ignore
+        self.server.running = False
         self._set_response()
 
     def log_message(self, format, *args):
@@ -182,7 +182,7 @@ class CliAuthServer:
         self._server = HTTPServer(("", port), CliAuthRequestHandler)
         self._thread = threading.Thread(target=self.run)
         self._thread.daemon = True
-        self._server.running = False  # type: ignore
+        self._server.running = False
 
     def run(self):
         self._server.running = True  # type: ignore
