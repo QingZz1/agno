@@ -32,6 +32,7 @@ class FirecrawlTools(Toolkit):
         crawl (bool): Whether to crawl the website.
         mapping (bool): Whether to map the website.
         api_url (Optional[str]): The API URL to use for the Firecrawl app.
+        extract (Optional[str]): The extraction mode to use.
     """
 
     def __init__(
