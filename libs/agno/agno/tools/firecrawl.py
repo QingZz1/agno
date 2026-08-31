@@ -21,7 +21,7 @@ class CustomJSONEncoder(json.JSONEncoder):
             return str(obj)
 
 
-class FirecrawlTools(Toolkit):
+class FirecrawlApp:
     """
     Firecrawl is a tool for scraping and crawling websites.
     Args:
@@ -45,7 +45,7 @@ class FirecrawlTools(Toolkit):
         mapping: bool = False,
         search: bool = False,
         search_params: Optional[Dict[str, Any]] = None,
-        api_url: Optional[str] = "https://api.firecrawl.dev",
+        api_url: Optional[str] = None,
         **kwargs,
     ):
         self.api_key: Optional[str] = api_key or getenv("FIRECRAWL_API_KEY")
