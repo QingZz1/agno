@@ -6,7 +6,7 @@ from agno.tools import Toolkit
 from agno.utils.log import logger
 
 try:
-    from firecrawl import FirecrawlApp, ScrapeOptions  # type: ignore[attr-defined]
+    from firecrawl import FirecrawlApp  # type: ignore[attr-defined]
 except ImportError:
     raise ImportError("`firecrawl-py` not installed. Please install using `pip install firecrawl-py`")
 
@@ -67,7 +67,7 @@ class FirecrawlTools(Toolkit):
 
         tools: List[Any] = []
         if scrape:
-            tools.append(self.scrape_website)
+            tools.append(self.scrape)
         if crawl:
             tools.append(self.crawl_website)
         if mapping:
