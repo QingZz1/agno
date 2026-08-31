@@ -31,6 +31,7 @@ class FirecrawlTools(Toolkit):
         scrape (bool): Whether to scrape the website.
         crawl (bool): Whether to crawl the website.
         mapping (bool): Whether to map the website.
+        search (bool): Whether to search the website.
         api_url (Optional[str]): The API URL to use for the Firecrawl app.
     """
 
