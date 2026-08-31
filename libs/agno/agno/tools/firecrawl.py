@@ -16,7 +16,7 @@ class CustomJSONEncoder(json.JSONEncoder):
 
     def default(self, obj):
         try:
-            return super().default(obj)
+            return super().default(obj)  # type: ignore[attr-defined]
         except TypeError:
             return str(obj)
 
