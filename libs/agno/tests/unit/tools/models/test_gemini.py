@@ -4,7 +4,6 @@ from unittest.mock import MagicMock, patch
 from uuid import UUID
 
 import pytest
-
 from agno.agent import Agent
 from agno.media import ImageArtifact, VideoArtifact
 from agno.tools.models.gemini import GeminiTools
