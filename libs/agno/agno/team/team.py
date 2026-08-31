@@ -708,8 +708,8 @@ class Team:
 
         if session_id is None or session_id == "":
             # Default to the team's session_id if no session_id is provided
-            if not (self.session_id is None or self.session_id == ""):
-                session_id = self.session_id
+            if not (self.agent_id is None or self.agent_id == ""):
+                session_id = self.agent_id
             else:
                 # Generate a new session_id and store it in the agent
                 session_id = str(uuid4())
