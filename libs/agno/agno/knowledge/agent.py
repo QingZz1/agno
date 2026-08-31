@@ -607,7 +607,7 @@ class AgentKnowledge(BaseModel):
             self._track_metadata_structure(metadata)
 
         # 3. Prepare vector DB
-        self._aload_init(recreate, upsert=False)
+        await self._aload_init(recreate, upsert=False)
         if self.vector_db is None:
             return False
         return True
