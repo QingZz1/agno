@@ -11,7 +11,8 @@ except ImportError:
     raise ImportError("`firecrawl-py` not installed. Please install using `pip install firecrawl-py`")
 
 
-class CustomJSONEncoder(json.JSONEncoder):
+class FirecrawlAppWrapper:
+    """Wrapper for FirecrawlApp to handle version differences."""
     """Custom JSON encoder that handles non-serializable types by converting them to strings."""
 
     def default(self, obj):
