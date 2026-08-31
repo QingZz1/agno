@@ -2,23 +2,22 @@ import json
 from os import getenv
 from typing import Any, Dict, List, Optional
 
-from agno.tools import Toolkit
-from agno.utils.log import logger
-
 try:
     from firecrawl import FirecrawlApp, ScrapeOptions  # type: ignore[attr-defined]
 except ImportError:
-    raise ImportError("`firecrawl-py` not installed. Please install using `pip install firecrawl-py`")
+    ScrapeOptions = None  # type: ignore[misc,attr-defined]
+
+from agno.tools import Toolkit
+from agno.utils.log import logger
 
 
 class CustomJSONEncoder(json.JSONEncoder):
     """Custom JSON encoder that handles non-serializable types by converting them to strings."""
 
     def default(self, obj):
-        try:
-            return super().default(obj)
-        except TypeError:
-            return str(obj)
+        if isinstance(obj, ScrapeOptions):
+            return obj.model_dump()
+        return str(obj)
 
 
 class FirecrawlTools(Toolkit):
