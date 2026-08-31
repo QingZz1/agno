@@ -23,6 +23,10 @@ class CSVUrlKnowledgeBase(AgentKnowledge):
                 url = item["url"]
                 if isinstance(url, str):  # Type guard
                     config = item.get("metadata", {})
+                    if isinstance(config, dict) and "path" in config:
+                        path = Path(config["path"])
+                        if path.exists():
+                            self._documents.extend(self._prepare_load(path))
                     if self._is_valid_csv_url(url):
                         documents = self.reader.read(url=url)
                         if config and isinstance(config, dict):
