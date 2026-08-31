@@ -136,16 +136,18 @@ class DiscordClient:
                         audio=[Audio(url=message_audio)] if message_audio else None,
                         document=[File(url=message_file)] if message_file else None,
                     )
-                    await self._handle_response_in_thread(team_response, thread)
+                    await self._handle_response_in_thread(run_response, thread)
 
-    async def _handle_hitl(self, run_response: RunResponse | TeamRunResponse, thread: discord.Thread):
-        for tool in run_response.tools_requiring_confirmation:
+    async def _handle_hitl(
+        self, run_response: RunResponse | TeamRunResponse, thread: discord.Thread
+    ):
+        for tool in getattr(run_response, "tools_requiring_confirmation", []):
             view = RequiresConfirmationView()
             await thread.send(f"Tool requiring confirmation: {tool.tool_name}", view=view)
             await view.wait()
             tool.confirmed = view.value if view.value is not None else False
 
-        for tool in run_response.tools_requiring_user_input:
+        for tool in getattr(run_response, "tools_requiring_user_input", []):
             input_schema: List[UserInputField] = tool.user_input_schema
             RequiresUserInputModal = type(
                 "RequiresUserInputModal",
