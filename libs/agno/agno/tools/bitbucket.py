@@ -257,7 +257,7 @@ class BitbucketTools(Toolkit):
             pull_request_id (int): The ID of the pull request to retrieve.
 
         Returns:
-            str: A markdown string containing the pull request diff.
+            Union[str, dict[str, Any]]: The pull request diff as a markdown string or a dictionary.
         """
         try:
             diff = self._make_request(
