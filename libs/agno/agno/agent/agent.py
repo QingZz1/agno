@@ -5721,6 +5721,7 @@ class Agent:
                             # Try to parse the string as ReasoningSteps
                             parsed_content = parse_response_model_str(reasoning_content, ReasoningSteps)
                             if parsed_content and hasattr(parsed_content, "reasoning_steps"):
+                                # Store reasoning_steps for later use
                                 reasoning_steps = parsed_content.reasoning_steps
                             else:
                                 log_warning("Failed to parse reasoning response as ReasoningSteps")
@@ -5955,6 +5956,7 @@ class Agent:
 
                             parsed_content = parse_response_model_str(reasoning_content, ReasoningSteps)
                             if parsed_content and hasattr(parsed_content, "reasoning_steps"):
+                                # Store reasoning_steps for later use
                                 reasoning_steps = parsed_content.reasoning_steps
                             else:
                                 log_warning("Failed to parse reasoning response as ReasoningSteps")
