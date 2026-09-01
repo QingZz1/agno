@@ -34,7 +34,7 @@ knowledge_base = PDFKnowledgeBase(
             "metadata": {
                 "user_id": "taylor_brooks",
                 "document_type": "cv",
-                "year": 2025,
+                "year": 2025
             },
         },
         {
@@ -42,7 +42,7 @@ knowledge_base = PDFKnowledgeBase(
             "metadata": {
                 "user_id": "morgan_lee",
                 "document_type": "cv",
-                "year": 2025,
+                "year": 2025
             },
         },
         {
