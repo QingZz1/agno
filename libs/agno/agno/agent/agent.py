@@ -992,6 +992,8 @@ class Agent:
         index_of_last_user_message = len(run_messages.messages)
 
         # 2. Generate a response from the Model (includes running function calls)
+        if self.model is None:
+            raise RuntimeError("Model is not set")
         model_response: ModelResponse = await self.model.aresponse(
             messages=run_messages.messages,
             response_format=response_format,
