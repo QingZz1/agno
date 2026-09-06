@@ -1,11 +1,12 @@
 from os import getenv
-from typing import Optional
+from typing import Optional, Union
 
 import requests
 
 from agno.agent.agent import Agent, RunResponse
 from agno.media import Audio, File, Image, Video
-from agno.team.team import Team, TeamRunResponse
+from agno.run.team import TeamRunResponse
+from agno.team.team import Team
 from agno.utils.log import log_info, log_warning
 
 from typing import List
@@ -138,7 +139,7 @@ class DiscordClient:
                     )
                     await self._handle_response_in_thread(team_response, thread)
 
-    async def _handle_hitl(self, run_response: RunResponse | TeamRunResponse, thread: discord.Thread):
+    async def _handle_hitl(self, run_response: Union[RunResponse, TeamRunResponse], thread: discord.Thread):
         for tool in run_response.tools_requiring_confirmation:
             view = RequiresConfirmationView()
             await thread.send(f"Tool requiring confirmation: {tool.tool_name}", view=view)
