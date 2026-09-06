@@ -409,12 +409,13 @@ class Claude(Model):
                                 )
                             # Document citations
                             elif isinstance(citation, CitationPageLocation):
-                                model_response.citations.documents.append(  # type: ignore
-                                    DocumentCitation(
-                                        document_title=citation.document_title,
-                                        cited_text=citation.cited_text,
+                                if model_response.citations.documents is not None:
+                                    model_response.citations.documents.append(  # type: ignore
+                                        DocumentCitation(
+                                            document_title=citation.document_title,
+                                            cited_text=citation.cited_text,
+                                        )
                                     )
-                                )
                 elif block.type == "thinking":
                     model_response.thinking = block.thinking
                     model_response.provider_data = {
@@ -516,9 +517,10 @@ class Claude(Model):
                         model_response.citations.urls.append(UrlCitation(url=citation.url, title=citation.cited_text))  # type: ignore
                     # Document citations
                     elif isinstance(citation, CitationPageLocation):
-                        model_response.citations.documents.append(
-                            DocumentCitation(document_title=citation.document_title, cited_text=citation.cited_text)  # type: ignore
-                        )
+                        if model_response.citations.documents is not None:
+                            model_response.citations.documents.append(
+                                DocumentCitation(document_title=citation.document_title, cited_text=citation.cited_text)  # type: ignore
+                            )
 
         # Handle message completion and usage metrics
         elif isinstance(response, MessageStopEvent):
