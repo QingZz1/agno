@@ -4,7 +4,6 @@ from unittest.mock import MagicMock, patch
 from uuid import UUID
 
 import pytest
-
 from agno.agent import Agent
 from agno.media import ImageArtifact, VideoArtifact
 from agno.tools.models.gemini import GeminiTools
@@ -75,7 +74,9 @@ def test_gemini_tools_init_with_env_var():
     """Test initialization with API key from environment variable."""
     env_api_key = "test_api_key_env"
 
-    with patch("agno.tools.models.gemini.getenv", return_value=env_api_key) as mock_getenv:
+    with patch(
+        "agno.tools.models.gemini.getenv", return_value=env_api_key
+    ) as mock_getenv:
         with patch("agno.tools.models.gemini.Client") as mock_client_cls:
             mock_client_instance = MagicMock()
             mock_client_cls.return_value = mock_client_instance
@@ -103,18 +104,27 @@ def test_gemini_tools_init_client_creation_fails():
         with patch("agno.tools.models.gemini.Client") as mock_client_cls:
             mock_client_cls.side_effect = Exception("Client creation failed")
 
-            with pytest.raises(ValueError, match="Failed to create Google GenAI Client"):
+            with pytest.raises(
+                ValueError, match="Failed to create Google GenAI Client"
+            ):
                 GeminiTools()
 
             mock_client_cls.assert_called_once_with(api_key="fake_key")
 
 
 # Test generate_image method
-def test_generate_image_success(mock_gemini_tools, mock_agent, mock_successful_response):
+def test_generate_image_success(
+    mock_gemini_tools, mock_agent, mock_successful_response
+):
     """Test successful image generation."""
-    mock_gemini_tools.client.models.generate_images.return_value = mock_successful_response
+    mock_gemini_tools.client.models.generate_images.return_value = (
+        mock_successful_response
+    )
 
-    with patch("agno.tools.models.gemini.uuid4", return_value=UUID("12345678-1234-5678-1234-567812345678")):
+    with patch(
+        "agno.tools.models.gemini.uuid4",
+        return_value=UUID("12345678-1234-5678-1234-567812345678"),
+    ):
         prompt = "A picture of a cat"
         image_model = "imagen-test-model"
         mock_gemini_tools.image_model = image_model  # Override default for test
@@ -123,7 +133,9 @@ def test_generate_image_success(mock_gemini_tools, mock_agent, mock_successful_r
 
         expected_media_id = "12345678-1234-5678-1234-567812345678"
         assert result == f"Image generated successfully"
-        mock_gemini_tools.client.models.generate_images.assert_called_once_with(model=image_model, prompt=prompt)
+        mock_gemini_tools.client.models.generate_images.assert_called_once_with(
+            model=image_model, prompt=prompt
+        )
 
         # Verify agent.add_image was called with the correct ImageArtifact
         mock_agent.add_image.assert_called_once()
@@ -144,7 +156,9 @@ def test_generate_image_success(mock_gemini_tools, mock_agent, mock_successful_r
 def test_generate_image_api_error(mock_gemini_tools, mock_agent):
     """Test image generation when the API call raises an exception."""
     api_error_message = "API unavailable"
-    mock_gemini_tools.client.models.generate_images.side_effect = Exception(api_error_message)
+    mock_gemini_tools.client.models.generate_images.side_effect = Exception(
+        api_error_message
+    )
 
     prompt = "A picture of a dog"
 
@@ -159,9 +173,13 @@ def test_generate_image_api_error(mock_gemini_tools, mock_agent):
     mock_agent.add_image.assert_not_called()
 
 
-def test_generate_image_no_image_bytes(mock_gemini_tools, mock_agent, mock_failed_response_no_bytes):
+def test_generate_image_no_image_bytes(
+    mock_gemini_tools, mock_agent, mock_failed_response_no_bytes
+):
     """Test image generation when the API response lacks image bytes."""
-    mock_gemini_tools.client.models.generate_images.return_value = mock_failed_response_no_bytes
+    mock_gemini_tools.client.models.generate_images.return_value = (
+        mock_failed_response_no_bytes
+    )
 
     prompt = "A picture of a bird"
 
@@ -205,10 +223,13 @@ def test_generate_video_success(mock_gemini_tools, mock_agent, mock_video_operat
     mock_gemini_tools.vertexai = True
     mock_gemini_tools.client.models.generate_videos.return_value = mock_video_operation
     prompt = "A sample video prompt"
-    with patch("agno.tools.models.gemini.uuid4", return_value=UUID("87654321-4321-8765-4321-876543214321")):
+    with patch(
+        "agno.tools.models.gemini.uuid4",
+        return_value=UUID("87654321-4321-8765-4321-876543214321"),
+    ):
         result = mock_gemini_tools.generate_video(mock_agent, prompt)
         expected_id = "87654321-4321-8765-4321-876543214321"
-        assert result == f"Video generated successfully" 
+        assert result == f"Video generated successfully"
         assert mock_gemini_tools.client.models.generate_videos.called
         call_args = mock_gemini_tools.client.models.generate_videos.call_args
         assert call_args.kwargs["model"] == mock_gemini_tools.video_model
