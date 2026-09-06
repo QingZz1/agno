@@ -1,7 +1,7 @@
 import json
 from dataclasses import asdict
 from io import BytesIO
-from typing import AsyncGenerator, List, Optional, cast
+from typing import Any, AsyncGenerator, Dict, List, Optional, cast
 from uuid import uuid4
 
 from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
@@ -298,7 +298,7 @@ def get_async_router(
             if not workflow_input:
                 raise HTTPException(status_code=400, detail="Workflow input is required")
             try:
-                workflow_input = json.loads(workflow_input)
+                workflow_input: Dict[str, Any] = json.loads(workflow_input)
             except json.JSONDecodeError:
                 raise HTTPException(status_code=400, detail="Workflow input must be a valid JSON string")
 
