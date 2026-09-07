@@ -250,6 +250,7 @@ tests = [
     "agno[vectordbs]",
     "agno[knowledge]",
     "agno[embedders]",
+    "agno[infinity]",
     "agno[performance]",
     "agno[cookbooks]",
     "agno[agui]",
