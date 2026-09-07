@@ -516,6 +516,8 @@ class Claude(Model):
                         model_response.citations.urls.append(UrlCitation(url=citation.url, title=citation.cited_text))  # type: ignore
                     # Document citations
                     elif isinstance(citation, CitationPageLocation):
+                        if model_response.citations.documents is None:
+                            model_response.citations.documents = []
                         model_response.citations.documents.append(
                             DocumentCitation(document_title=citation.document_title, cited_text=citation.cited_text)  # type: ignore
                         )
