@@ -84,8 +84,9 @@ class CosmosMongoDb(MongoDb):
             if self._client is None:
                 self._get_client()
 
-            self._collection = self._db.get_collection(self.collection_name)
-            log_info(f"Using collection: {self.collection_name}")
+            if self._db is not None:
+                self._collection = self._db.get_collection(self.collection_name)
+                log_info(f"Using collection: {self.collection_name}")
         return self._collection
 
     def _get_or_create_collection(self) -> Collection:
