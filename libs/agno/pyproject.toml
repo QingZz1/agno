@@ -253,6 +253,7 @@ tests = [
     "agno[performance]",
     "agno[cookbooks]",
     "agno[agui]",
+    "agno[infinity]",
     "twine",
     "build",
 ]
