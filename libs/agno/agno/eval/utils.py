@@ -4,6 +4,9 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Optional, Union
 
+from agno.eval.accuracy import AccuracyResult
+from agno.eval.performance import PerformanceResult
+from agno.eval.reliability import ReliabilityResult
 from agno.utils.log import logger
 
 
