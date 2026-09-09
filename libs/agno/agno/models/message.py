@@ -46,7 +46,7 @@ class Citations(BaseModel):
     urls: Optional[List[UrlCitation]] = None
 
     # Document Citations
-    documents: Optional[List[DocumentCitation]] = None
+    documents: List[DocumentCitation] = []
 
 
 @dataclass
